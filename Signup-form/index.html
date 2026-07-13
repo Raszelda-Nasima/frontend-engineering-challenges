@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waitlist signup</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="console">
+    <div>
+      <div class="brand">signal<span>line</span></div>
+      <div class="tagline">Early access for teams shipping on the edge. One request at a time — we check for duplicates before we confirm your spot.</div>
+    </div>
+    <div>
+      <p class="log-title">Status</p>
+      <div class="log">
+        <div class="log-line ok"><div class="dot"></div><div>214 signups today</div></div>
+        <div class="log-line"><div class="dot"></div><div>Next cohort opens Aug 2026</div></div>
+        <div class="log-line"><div class="dot"></div><div>Average review time — under 2 minutes</div></div>
+        <div class="log-line ok"><div class="dot"></div><div>No credit card required</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h1>Join the waitlist</h1>
+    <p class="sub">Two fields, one check: we make sure nobody's already saved a spot with that email before we confirm yours.</p>
+
+    <form id="signupForm" novalidate>
+      <div class="field">
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" placeholder="Ada Lovelace" autocomplete="name">
+        <div class="field-error" id="nameError"></div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="ada@example.com" autocomplete="email">
+        <div class="field-error" id="emailError"></div>
+      </div>
+
+      <button type="submit" id="submitBtn">
+        <span class="spinner" id="spinner"></span>
+        <span id="btnLabel">Request access</span>
+      </button>
+      
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

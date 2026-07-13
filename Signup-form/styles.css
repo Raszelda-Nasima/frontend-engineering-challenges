@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root{
+  --ink:#0E1420;
+  --ink-2:#161D2C;
+  --paper:#F7F4EE;
+  --teal:#3EC1B3;
+  --teal-dim:#2A8B81;
+  --amber:#E8A33D;
+  --coral:#E1584B;
+  --line: rgba(247,244,238,0.12);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;height:100%;}
+body{
+  background:var(--ink);
+  color:var(--paper);
+  font-family:'Inter',sans-serif;
+  min-height:100vh;
+  display:flex;
+  align-items:stretch;
+}
+.wrap{
+  display:grid;
+  grid-template-columns: 1.1fr 1fr;
+  width:100%;
+  min-height:100vh;
+}
+@media (max-width: 860px){
+  .wrap{grid-template-columns:1fr;}
+  .console{min-height:280px;}
+}
+
+/* LEFT: console */
+.console{
+  background:var(--ink-2);
+  padding:56px 48px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  border-right:1px solid var(--line);
+}
+.brand{
+  font-family:'Fraunces',serif;
+  font-size:28px;
+  font-weight:600;
+  letter-spacing:-0.01em;
+}
+.brand span{color:var(--teal);}
+.tagline{
+  color:rgba(247,244,238,0.55);
+  font-size:15px;
+  margin-top:10px;
+  max-width:36ch;
+  line-height:1.6;
+}
+.log-title{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:rgba(247,244,238,0.4);
+  margin:0 0 12px;
+}
+.log{
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;
+  line-height:2.2;
+}
+.log-line{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+}
+.log-line .dot{
+  width:7px;height:7px;border-radius:50%;
+  margin-top:7px;flex:none;
+  background:rgba(247,244,238,0.25);
+}
+.log-line.ok .dot{background:var(--teal);}
+
+/* RIGHT: form */
+.panel{
+  background:var(--paper);
+  color:var(--ink);
+  padding:56px 48px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.panel h1{
+  font-family:'Fraunces',serif;
+  font-size:30px;
+  font-weight:600;
+  margin:0 0 6px;
+  letter-spacing:-0.01em;
+}
+.panel p.sub{
+  color:#555248;
+  font-size:15px;
+  margin:0 0 32px;
+  line-height:1.6;
+}
+form{width:100%;}
+.field{margin-bottom:20px;}
+label{
+  display:block;
+  font-size:13px;
+  font-weight:500;
+  margin-bottom:6px;
+  color:#3a3830;
+}
+input{
+  width:100%;
+  padding:11px 13px;
+  font-size:15px;
+  font-family:'Inter',sans-serif;
+  border:1.5px solid #D8D3C6;
+  border-radius:8px;
+  background:#fff;
+  color:var(--ink);
+  outline:none;
+  transition:border-color .15s ease;
+}
+input:focus{border-color:var(--teal-dim);}
+input.invalid{border-color:var(--coral);}
+.field-error{
+  font-size:12.5px;
+  color:var(--coral);
+  margin-top:5px;
+  min-height:16px;
+}
+
+button#submitBtn{
+  width:100%;
+  margin-top:8px;
+  padding:13px;
+  font-size:15px;
+  font-weight:600;
+  font-family:'Inter',sans-serif;
+  color:#fff;
+  background:var(--teal-dim);
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  transition:background .15s ease, transform .05s ease;
+}
+button#submitBtn:hover:not(:disabled){background:#237871;}
+button#submitBtn:active:not(:disabled){transform:scale(0.99);}
+button#submitBtn:disabled{
+  background:#B9C6C4;
+  cursor:not-allowed;
+}
+
+.spinner{
+  width:16px;height:16px;
+  border:2px solid rgba(255,255,255,0.4);
+  border-top-color:#fff;
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+  display:none;
+}
+.spinner.show{display:inline-block;}
+@keyframes spin{ to{ transform:rotate(360deg);} }
+
+.banner{
+  margin-top:18px;
+  padding:12px 14px;
+  border-radius:8px;
+  font-size:14px;
+  display:none;
+  align-items:flex-start;
+  gap:8px;
+  line-height:1.5;
+}
+.banner.show{display:flex;}
+.banner.success{background:#E1F5EE;color:#04342C;border:1px solid #5DCAA5;}
+.banner.error{background:#FAECE7;color:#4A1B0C;border:1px solid #F0997B;}
+.banner.pending{background:#F1EFE8;color:#2C2C2A;border:1px solid #D3D1C7;}
+
+.hint{
+  font-size:12px;
+  color:#8a8676;
+  margin-top:22px;
+  line-height:1.6;
+}
